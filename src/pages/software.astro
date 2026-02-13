@@ -1,0 +1,250 @@
+---
+import '../styles/global.css';
+---
+
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>DVC | Software para Comedores y Negocios</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        .font-industrial { font-family: 'Orbitron', sans-serif; }
+        body { background-color: #0a1128; }
+        
+        /* Contenedor del Hero con Carrusel */
+        .software-hero {
+            position: relative;
+            overflow: hidden;
+            background: #0a1128; /* Fondo de seguridad */
+        }
+
+        /* Capa de oscurecimiento (Overlay) - Siempre arriba de las fotos */
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(rgba(10, 17, 40, 0.7), rgba(10, 17, 40, 0.95));
+            z-index: 10;
+        }
+
+        /* Contenedor de las imágenes */
+        .carousel-container {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+
+        .carousel-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .carousel-img.active {
+            opacity: 1;
+        }
+
+        .licencia-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .licencia-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: #ff6b00;
+            transform: translateY(-10px);
+        }
+
+        .feature-badge {
+            background: #ff6b00;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 5px;
+            font-size: 9px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body class="text-white font-sans">
+
+    <nav class="p-6 flex justify-between items-center border-b border-white/5 bg-[#0a1128]/50 backdrop-blur-md sticky top-0 z-50">
+        <div class="flex items-center gap-2">
+            <div class="bg-[#ff6b00] p-1 rounded">
+                <span class="text-white font-black italic text-[10px]">DVC</span>
+            </div>
+            <span class="font-industrial text-[11px] font-black tracking-widest uppercase">TECH <span class="text-[#ff6b00]">SYSTEMS</span></span>
+        </div>
+        <a href="/" class="text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-white transition-all">← Regresar al Panel</a>
+    </nav>
+
+    <section class="software-hero py-48 px-8 border-b border-white/5">
+    <div class="carousel-container">
+        <img src="https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/comedor1.jpg" class="carousel-img active" alt="Slide 1">
+        <img src="https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/comedor.jpg" class="carousel-img" alt="Slide 2">
+        <img src="https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/comerdor.jpg" class="carousel-img" alt="Slide 3">
+        <img src="https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/comedor2.jpg" class="carousel-img" alt="Slide 4">
+        <img src="https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/comedor3.jpg" class="carousel-img" alt="Slide 5">
+    </div>
+    
+    <div class="hero-overlay"></div>
+
+    <div class="max-w-5xl mx-auto text-center relative z-20">
+        <span class="text-[#ff6b00] text-[10px] font-black uppercase tracking-[0.4em] mb-4 block">Gestión Inteligente de Negocios</span>
+        <h1 class="font-industrial text-5xl md:text-6xl font-black italic mb-10 leading-none">
+            EL PODER DE <br/> <span class="text-[#ff6b00]">SU CONTROL.</span>
+        </h1>
+        <p class="text-slate-300 text-lg font-light italic max-w-3xl mx-auto leading-relaxed">
+            Potenciamos la infraestructura digital de su negocio. Desde el flujo masivo industrial hasta la agilidad de la PYME local, en <span class="text-[#ff6b00] font-bold">DVC</span> blindamos su operación con las licencias más potentes del mercado. <span class="text-[#ff6b00] font-bold">  Usted tome el control total, nosotros le entregamos la tecnología para lograrlo.</span>
+        </p>
+    </div>
+</section>
+
+    <main class="max-w-7xl mx-auto p-12 py-24">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            
+            <div class="licencia-card rounded-[3rem] p-12 relative overflow-hidden group">
+                <div class="flex justify-between items-start mb-8">
+                    <h2 class="text-2xl font-black font-industrial">SOFT-RESTAURANT <span class="text-orange-500">POS</span></h2>
+                    <span class="feature-badge">Especialista en Alimentos</span>
+                </div>
+                <h3 class="font-industrial text-3xl font-black italic mb-6 uppercase tracking-tighter">Comedores <span class="text-[#ff6b00]">Industriales</span></h3>
+                <p class="text-slate-400 font-light mb-10 leading-relaxed text-sm">
+                    La solución definitiva para el control de insumos, recetas, tiempos de servicio y manejo de personal en comedores corporativos. Evite mermas y optimice el flujo de comensales.
+                </p>
+                <ul class="space-y-3 mb-12">
+                    <li class="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-slate-300">
+                        <svg class="h-4 w-4 text-[#ff6b00]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                        Control de Inventarios (PEPS)
+                    </li>
+                    <li class="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-slate-300">
+                        <svg class="h-4 w-4 text-[#ff6b00]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                        Facturación Electrónica
+                    </li>
+                    <li class="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-slate-300">
+                        <svg class="h-4 w-4 text-[#ff6b00]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                        Reportes de Productividad
+                    </li>
+                </ul>
+                <a href="https://wa.me/5214721888045?text=DVC, me interesa implementar Soft-Restaurant" class="block text-center bg-white text-[#0a1128] py-5 rounded-2xl font-black uppercase text-[10px] tracking-widest hover:bg-[#ff6b00] hover:text-white transition-all">Cotizar Licencia Pro</a>
+            </div>
+
+            <div class="licencia-card rounded-[3rem] p-12 relative overflow-hidden group">
+                <div class="flex justify-between items-start mb-8">
+                    <h2 class="text-2xl font-black font-industrial">SICAR X <span class="text-orange-500">POS</span></h2>
+                    <span class="feature-badge">Ideal para PYMES</span>
+                </div>
+                <h3 class="font-industrial text-3xl font-black italic mb-6 uppercase tracking-tighter">Control de <span class="text-[#ff6b00]">Negocios Locales</span></h3>
+                <p class="text-slate-400 font-light mb-10 leading-relaxed text-sm">
+                    Punto de venta versátil para ferreterías, abarrotes, papelerías y comercios en general. Administre sus ventas, clientes y proveedores de forma sencilla y eficiente.
+                </p>
+                <ul class="space-y-3 mb-12">
+                    <li class="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-slate-300">
+                        <svg class="h-4 w-4 text-[#ff6b00]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                        Ventas por código de barras
+                    </li>
+                    <li class="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-slate-300">
+                        <svg class="h-4 w-4 text-[#ff6b00]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                        Control de Créditos
+                    </li>
+                    <li class="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-slate-300">
+                        <svg class="h-4 w-4 text-[#ff6b00]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                        App móvil para consultas
+                    </li>
+                </ul>
+                <a href="https://wa.me/5214721888045?text=DVC, me interesa implementar SICAR para mi negocio" class="block text-center bg-white text-[#0a1128] py-5 rounded-2xl font-black uppercase text-[10px] tracking-widest hover:bg-[#ff6b00] hover:text-white transition-all">Cotizar Punto de Venta</a>
+            </div>
+
+            <div class="licencia-card rounded-[3rem] p-12 relative overflow-hidden group">
+                <div class="flex justify-between items-start mb-8">
+                    <h2 class="text-2xl font-black font-industrial text-blue-400">eleventa</h2>
+                    <span class="feature-badge">Fácil y Rápido</span>
+                </div>
+                <h3 class="font-industrial text-3xl font-black italic mb-6 uppercase tracking-tighter">Administración <span class="text-[#ff6b00]">Simplificada</span></h3>
+                <p class="text-slate-400 font-light mb-10 leading-relaxed text-sm">
+                    El software más sencillo para abarrotes y comercios pequeños. Tome el control total de su dinero y mercancía sin complicaciones técnicas.
+                </p>
+                <ul class="space-y-3 mb-12">
+                    <li class="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-slate-300">
+                        <svg class="h-4 w-4 text-[#ff6b00]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                        Corte de caja en segundos
+                    </li>
+                    <li class="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-slate-300">
+                        <svg class="h-4 w-4 text-[#ff6b00]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                        Venta de Recargas y Servicios
+                    </li>
+                    <li class="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-slate-300">
+                        <svg class="h-4 w-4 text-[#ff6b00]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                        Bajo consumo de recursos
+                    </li>
+                </ul>
+                <a href="https://wa.me/5214721888045?text=DVC, me interesa implementar Eleventa" class="block text-center bg-white text-[#0a1128] py-5 rounded-2xl font-black uppercase text-[10px] tracking-widest hover:bg-[#ff6b00] hover:text-white transition-all">Cotizar Eleventa</a>
+            </div>
+
+            <div class="licencia-card rounded-[3rem] p-12 relative overflow-hidden group">
+                <div class="flex justify-between items-start mb-8">
+                    <h2 class="text-2xl font-black font-industrial text-green-500">DELSSCOM</h2>
+                    <span class="feature-badge">Robustez ERP</span>
+                </div>
+                <h3 class="font-industrial text-3xl font-black italic mb-6 uppercase tracking-tighter">Soluciones <span class="text-[#ff6b00]">Empresariales</span></h3>
+                <p class="text-slate-400 font-light mb-10 leading-relaxed text-sm">
+                    Sistemas robustos para refaccionarias, constructoras y empresas que requieren un control administrativo profundo y multisucursal.
+                </p>
+                <ul class="space-y-3 mb-12">
+                    <li class="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-slate-300">
+                        <svg class="h-4 w-4 text-[#ff6b00]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                        Manejo de Multisucursales
+                    </li>
+                    <li class="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-slate-300">
+                        <svg class="h-4 w-4 text-[#ff6b00]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                        Módulos de Producción
+                    </li>
+                    <li class="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-slate-300">
+                        <svg class="h-4 w-4 text-[#ff6b00]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                        Administración Avanzada
+                    </li>
+                </ul>
+                <a href="https://wa.me/5214721888045?text=DVC, me interesa información sobre Delsscom" class="block text-center bg-white text-[#0a1128] py-5 rounded-2xl font-black uppercase text-[10px] tracking-widest hover:bg-[#ff6b00] hover:text-white transition-all">Cotizar Delsscom</a>
+            </div>
+
+        </div>
+
+        <div class="mt-32 p-16 bg-gradient-to-r from-[#0d1633] to-[#161d31] rounded-[4rem] border border-[#ff6b00]/20 text-center relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-10 opacity-5">
+                <svg width="200" height="200" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+            </div>
+            <h2 class="font-industrial text-3xl font-black italic mb-6">SOPORTE Y <span class="text-[#ff6b00]">GARANTÍA DVC</span></h2>
+            <p class="text-slate-400 font-light max-w-2xl mx-auto mb-10">No arriesgue su información con software pirata. En **DVC** solo comercializamos licencias originales con soporte técnico directo y actualizaciones garantizadas.</p>
+            <div class="flex flex-wrap justify-center gap-8 opacity-50">
+                <span class="text-[9px] font-black tracking-widest uppercase">✓ Instalación</span>
+                <span class="text-[9px] font-black tracking-widest uppercase">✓ Capacitación</span>
+                <span class="text-[9px] font-black tracking-widest uppercase">✓ Soporte Post-Venta</span>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-12 text-center opacity-30">
+        <p class="text-[9px] font-black uppercase tracking-[0.5em]">DVC Technology Solutions | Silao, Gto</p>
+    </footer>
+
+    <script is:inline>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-img');
+        const totalSlides = slides.length;
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % totalSlides;
+            slides[currentSlide].classList.add('active');
+        }
+
+        // Cambia de imagen cada 5 segundos
+        setInterval(nextSlide, 5000);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,204 @@
+---
+import '../styles/global.css';
+---
+
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>Industrial Solutions | Distribuidor DVC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        .font-industrial { font-family: 'Orbitron', sans-serif; }
+        body { background-color: #0a1128; color: white; font-family: 'Inter', sans-serif; margin: 0; overflow-x: hidden; }
+        
+        /* Contenedor del Carrusel de Fondo */
+        .hero-carousel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 850px;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .hero-carousel::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(10, 17, 40, 0.6) 0%, #0a1128 100%);
+            z-index: 2;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            z-index: 1;
+        }
+
+        .slide.active {
+            opacity: 0.8; /* Ajusta la intensidad de la "marca de agua" aquí */
+        }
+
+        .panel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: -4rem;
+            position: relative;
+            z-index: 20;
+        }
+
+        .card-industrial {
+            background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card-industrial:hover {
+            border-color: #ff6b00;
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .bg-glow {
+            position: absolute;
+            top: 0; left: 50%; transform: translateX(-50%);
+            width: 100%; height: 600px;
+            background: radial-gradient(circle, rgba(255,107,0,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero-carousel">
+        <div class="slide active" style="background-image: url('https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/poratda2.jpg');"></div>
+        <div class="slide" style="background-image: url('https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/portada.jpg');"></div>
+        <div class="slide" style="background-image: url('https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/portada3.jpg');"></div>
+        <div class="slide" style="background-image: url('https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/portada4.jpg');"></div>
+    </div>
+
+    <div class="bg-glow"></div>
+
+    <header class="relative pt-20 pb-40 px-8 text-center border-b border-white/5">
+        <span class="text-[#ff6b00] font-black text-xs uppercase tracking-[0.5em] mb-4 block">Distribuidor Autorizado | Silao, GTO</span>
+        <h1 class="font-industrial text-6xl md:text-8xl font-black italic mb-6 leading-none">SOLUCIONES <br> <span class="text-[#ff6b00]">INTEGRALES</span></h1>
+        <p class="text-slate-400 max-w-2xl mx-auto text-lg font-light italic">Suministro especializado de EPP, licencias de software y hardware de alto rendimiento para la industria moderna.</p>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-8 pb-32">
+        
+        <section class="panel-grid">
+            <a href="/computo" class="card-industrial p-8 rounded-[2.5rem] group">
+                <span class="text-[#ff6b00] text-[9px] font-black uppercase tracking-widest block mb-2">Tecnología</span>
+                <h3 class="font-industrial text-xl font-black italic group-hover:text-[#ff6b00] transition-colors">INFRAESTRUCTURA IT</h3>
+                <p class="text-slate-500 text-xs mt-3 leading-relaxed">Workstations y servidores para alto rendimiento.</p>
+            </a>
+
+            <a href="/impresoras" class="card-industrial p-8 rounded-[2.5rem] group">
+                <span class="text-[#ff6b00] text-[9px] font-black uppercase tracking-widest block mb-2">Logística</span>
+                <h3 class="font-industrial text-xl font-black italic group-hover:text-[#ff6b00] transition-colors">ETIQUETADO PRO</h3>
+                <p class="text-slate-500 text-xs mt-3 leading-relaxed">Térmicas 58/80mm y suministros industriales.</p>
+            </a>
+
+            <a href="/mobiliario" class="card-industrial p-8 rounded-[2.5rem] group">
+                <span class="text-[#ff6b00] text-[9px] font-black uppercase tracking-widest block mb-2">Espacios</span>
+                <h3 class="font-industrial text-xl font-black italic group-hover:text-[#ff6b00] transition-colors">MOBILIARIO ERGO</h3>
+                <p class="text-slate-500 text-xs mt-3 leading-relaxed">Optimización de naves y oficinas.</p>
+            </a>
+
+            <a href="/reparacion" class="card-industrial p-8 rounded-[2.5rem] group">
+                <span class="text-[#ff6b00] text-[9px] font-black uppercase tracking-widest block mb-2">Soporte</span>
+                <h3 class="font-industrial text-xl font-black italic group-hover:text-[#ff6b00] transition-colors">LABORATORIO TÉCNICO</h3>
+                <p class="text-slate-500 text-xs mt-3 leading-relaxed">Rescate de equipo móvil y diagnóstico express.</p>
+            </a>
+
+            <a href="/servicios" class="card-industrial p-8 rounded-[2.5rem] group">
+                <span class="text-[#ff6b00] text-[9px] font-black uppercase tracking-widest block mb-2">Mantenimiento</span>
+                <h3 class="font-industrial text-xl font-black italic group-hover:text-[#ff6b00] transition-colors">INGENIERÍA DE PLANTA</h3>
+                <p class="text-slate-500 text-xs mt-3 leading-relaxed">Instalación eléctrica y soporte preventivo.</p>
+            </a>
+
+            <a href="/software" class="card-industrial p-8 rounded-[2.5rem] group">
+                <span class="text-[#ff6b00] text-[9px] font-black uppercase tracking-widest block mb-2">Gestión</span>
+                <h3 class="font-industrial text-xl font-black italic group-hover:text-[#ff6b00] transition-colors">CONTROL & POS</h3>
+                <p class="text-slate-500 text-xs mt-3 leading-relaxed">Soft-Restaurant, SICAR y licencias oficiales.</p>
+            </a>
+
+            <a href="/tienda-seguridad" class="card-industrial p-8 rounded-[2.5rem] group">
+                <span class="text-[#ff6b00] text-[9px] font-black uppercase tracking-widest block mb-2">Protección</span>
+                <h3 class="font-industrial text-xl font-black italic group-hover:text-[#ff6b00] transition-colors">TIENDA EPP</h3>
+                <p class="text-slate-500 text-xs mt-3 leading-relaxed">Equipo certificado bajo normas STPS.</p>
+            </a>
+
+            <a href="/videovigilancia" class="card-industrial p-8 rounded-[2.5rem] group">
+                <span class="text-[#ff6b00] text-[9px] font-black uppercase tracking-widest block mb-2">Seguridad Patrimonial</span>
+                <h3 class="font-industrial text-xl font-black italic group-hover:text-[#ff6b00] transition-colors">VIDEOVIGILANCIA</h3>
+                <p class="text-slate-500 text-xs mt-3 leading-relaxed">Monitoreo IP y sistemas de intrusión.</p>
+            </a>
+        </section>
+
+        <section class="mt-40 grid lg:grid-cols-2 gap-20 items-center">
+            <div>
+                <h2 class="font-industrial text-4xl font-black italic mb-8 uppercase leading-tight">MÁS QUE UN PROVEEDOR, <br> <span class="text-[#ff6b00]">SU SOCIO TÉCNICO.</span></h2>
+                <div class="space-y-8">
+                    <div class="flex gap-4">
+                        <div class="text-[#ff6b00] font-black text-2xl">01</div>
+                        <div>
+                            <h4 class="font-bold uppercase text-xs tracking-widest mb-2">Misión: Continuidad Operativa</h4>
+                            <p class="text-slate-400 text-sm font-light">Garantizar que su empresa nunca se detenga mediante el suministro oportuno de tecnología y servicios de mantenimiento de alta calidad en el Bajío.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="text-[#ff6b00] font-black text-2xl">02</div>
+                        <div>
+                            <h4 class="font-bold uppercase text-xs tracking-widest mb-2">Visión: Liderazgo Industrial</h4>
+                            <p class="text-slate-400 text-sm font-light">Ser el referente número uno en integración de soluciones técnicas para naves industriales y negocios locales en Silao.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="text-[#ff6b00] font-black text-2xl">03</div>
+                        <div>
+                            <h4 class="font-bold uppercase text-xs tracking-widest mb-2">Valores: Valor Comercial</h4>
+                            <p class="text-slate-400 text-sm font-light">Integridad en cada licencia vendida, profesionalismo en cada instalación y compromiso con la seguridad de su personal.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <img src="https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/intro.jpg  " class="rounded-[4rem] border border-white/10 grayscale hover:grayscale-0 transition-all duration-700 shadow-2xl" alt="Ingeniería DVC">
+                <div class="absolute -bottom-6 -right-6 bg-[#ff6b00] p-10 rounded-[3rem] shadow-2xl">
+                    <p class="text-4xl font-black italic">+10</p>
+                    <p class="text-[10px] uppercase font-bold tracking-tighter">Años de experiencia <br> en el sector</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-20 border-t border-white/5 bg-black/20 text-center">
+        <p class="text-[10px] font-black uppercase tracking-[0.8em] opacity-30">Distribuidor de Valor Comercial DVC | 2026</p>
+    </footer>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        // Cambia la imagen cada 5 segundos
+        setInterval(nextSlide, 5000);
+    </script>
+
+</body>
+</html>

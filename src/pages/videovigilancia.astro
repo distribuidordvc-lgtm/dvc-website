@@ -1,0 +1,270 @@
+---
+import '../styles/global.css';
+import { createClient } from '@supabase/supabase-js';
+
+const supabase = createClient(
+  import.meta.env.PUBLIC_SUPABASE_URL,
+  import.meta.env.PUBLIC_SUPABASE_ANON_KEY
+);
+
+const { data: productos } = await supabase
+  .from('catalogo')
+  .select('*')
+  .eq('tipo', 'videovigilancia');
+---
+
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>DVC | Seguridad y Control Total</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        .font-industrial { font-family: 'Orbitron', sans-serif; }
+        body { background-color: #0a1128; overflow-x: hidden; }
+        
+        .hero-video-bg {
+            position: relative;
+            background: linear-gradient(rgba(10, 17, 40, 0.9), rgba(10, 17, 40, 0.6)), 
+                        url('https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/camaras.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .scan-line {
+            width: 100%;
+            height: 2px;
+            background: #ff6b00;
+            position: absolute;
+            top: 0;
+            left: 0;
+            box-shadow: 0 0 15px #ff6b00;
+            animation: scan 4s linear infinite;
+            z-index: 10;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            50% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .card-white {
+            background: white;
+            border-radius: 3rem;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .card-white:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px -12px rgba(0,0,0,0.5);
+        }
+
+        /* --- BOTÓN FLOTANTE NUEVO --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+    </style>
+</head>
+<body class="text-white font-sans">
+
+    <a href="https://wa.me/5214721888045?text=Hola%20DVC,%20necesito%20asesoría%20para%20un%20proyecto%20de%20videovigilancia." class="whatsapp-float group" target="_blank">
+        <div class="bg-[#ff6b00] p-5 rounded-full shadow-2xl shadow-[#ff6b00]/40 relative overflow-hidden">
+            <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform"></div>
+            <svg class="w-8 h-8 relative z-10" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.438 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+            </svg>
+        </div>
+    </a>
+
+    <nav class="fixed w-full z-[100] px-8 py-4 glass-panel border-b border-white/5 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <div class="bg-[#ff6b00] p-1 rounded">
+                <span class="text-white font-black italic text-[10px]">DVC</span>
+            </div>
+            <span class="font-industrial text-[11px] font-black tracking-widest">INDUSTRIAL <span class="text-[#ff6b00]">SOLUTIONS</span></span>
+        </div>
+        <div class="flex items-center gap-6">
+            <a href="/" class="text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-[#ff6b00] transition-colors">← Regresar</a>
+            <a href="https://wa.me/5214721888045" class="bg-white/10 px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-[#ff6b00] transition-all">Cotizar Proyecto</a>
+        </div>
+    </nav>
+
+    <section class="hero-video-bg min-h-screen flex items-center pt-20 px-8 relative">
+        <div class="scan-line"></div>
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="inline-block bg-[#ff6b00]/10 text-[#ff6b00] px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-6">
+                    Protección 24/7 sin puntos ciegos
+                </span>
+                <h1 class="font-industrial text-5xl md:text-7xl font-black italic mb-8 leading-[0.9] text-white">
+                    LO QUE NO VES, <br/> <span class="text-[#ff6b00]">TE CUESTA.</span>
+                </h1>
+                <p class="text-slate-300 text-xl font-light leading-relaxed mb-10 italic">
+                    Un segundo de descuido puede significar pérdidas millonarias. En DVC no instalamos cámaras, diseñamos **escudos digitales** para su tranquilidad.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#catalogo" class="bg-[#ff6b00] text-white px-8 py-4 rounded-2xl font-black uppercase text-[10px] tracking-widest shadow-xl shadow-[#ff6b00]/20 hover:scale-105 transition-all">
+                        Ver soluciones de monitoreo
+                    </a>
+                </div>
+            </div>
+            <div class="relative group">
+                <div class="absolute -inset-4 bg-[#ff6b00]/20 blur-2xl rounded-full opacity-50 group-hover:opacity-80 transition-all"></div>
+                <img src="https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/camara1.jpg" 
+                     class="relative rounded-[3rem] border border-white/10 shadow-2xl object-cover h-[500px] w-full" 
+                     alt="Centro de monitoreo DVC"/>
+                <div class="absolute bottom-8 left-8 bg-[#0a1128]/80 backdrop-blur-md p-6 rounded-2xl border border-white/10">
+                    <p class="text-[10px] font-black uppercase text-[#ff6b00]">Status del Sistema</p>
+                    <p class="text-white text-xs font-bold">Monitoreo Activo - Silao, Gto</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-8 bg-[#0d1633]">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
+            
+            <div class="glass-panel p-10 rounded-[2.5rem] border-l-4 border-l-[#ff6b00] relative overflow-hidden group min-h-[320px] flex flex-col justify-end transition-all duration-500 hover:border-l-white">
+                <div class="absolute inset-0 opacity-0 group-hover:opacity-50 transition-opacity duration-700 bg-cover bg-center scale-110 group-hover:scale-100 transition-transform duration-700" 
+                     style="background-image: url('https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/camras1.jpg');">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0a1128] via-transparent to-transparent opacity-80"></div>
+                
+                <div class="relative z-10 transform transition-transform duration-500 group-hover:-translate-y-3">
+                    <div class="w-10 h-10 mb-6 rounded-lg bg-[#ff6b00]/20 flex items-center justify-center border border-[#ff6b00]/30 group-hover:bg-[#ff6b00] transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#ff6b00] group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A2 2 0 013 15.382V7.618a2 2 0 011.553-1.943L9 4m0 16l5.447-2.724A2 2 0 0015 15.382V7.618a2 2 0 00-1.553-1.943L9 4m0 16V4" />
+                        </svg>
+                    </div>
+                    <h3 class="font-industrial text-lg font-black mb-4 text-white">Cero Puntos Ciegos</h3>
+                    <p class="text-slate-400 text-sm font-light leading-relaxed">Análisis de vulnerabilidades previo a la instalación para asegurar cobertura total del perímetro.</p>
+                </div>
+            </div>
+
+            <div class="glass-panel p-10 rounded-[2.5rem] border-l-4 border-l-[#ff6b00] relative overflow-hidden group min-h-[320px] flex flex-col justify-end transition-all duration-500 hover:border-l-white">
+                <div class="absolute inset-0 opacity-0 group-hover:opacity-60 transition-opacity duration-700 bg-cover bg-center scale-110 group-hover:scale-100 transition-transform duration-700" 
+                     style="background-image: url('https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/camarvio.jpg');">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0a1128] via-transparent to-transparent opacity-80"></div>
+
+                <div class="relative z-10 transform transition-transform duration-500 group-hover:-translate-y-3">
+                    <div class="w-10 h-10 mb-6 rounded-lg bg-[#ff6b00]/20 flex items-center justify-center border border-[#ff6b00]/30 group-hover:bg-[#ff6b00] transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#ff6b00] group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-industrial text-lg font-black mb-4 text-white">Visión Nocturna Real</h3>
+                    <p class="text-slate-400 text-sm font-light leading-relaxed">Tecnología ColorVu e Infrarroja de largo alcance para que la oscuridad no sea un riesgo.</p>
+                </div>
+            </div>
+
+            <div class="glass-panel p-10 rounded-[2.5rem] border-l-4 border-l-[#ff6b00] relative overflow-hidden group min-h-[320px] flex flex-col justify-end transition-all duration-500 hover:border-l-white">
+                <div class="absolute inset-0 opacity-0 group-hover:opacity-50 transition-opacity duration-700 bg-cover bg-center scale-110 group-hover:scale-100 transition-transform duration-700" 
+                     style="background-image: url('https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/camaras6.jpg');">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0a1128] via-transparent to-transparent opacity-80"></div>
+
+                <div class="relative z-10 transform transition-transform duration-500 group-hover:-translate-y-3">
+                    <div class="w-10 h-10 mb-6 rounded-lg bg-[#ff6b00]/20 flex items-center justify-center border border--[#ff6b00]/30 group-hover:bg-[#ff6b00] transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#ff6b00] group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-industrial text-lg font-black mb-4 text-white">Acceso Móvil</h3>
+                    <p class="text-slate-400 text-sm font-light leading-relaxed">Vigile su negocio desde su celular en cualquier parte del mundo con encriptación militar.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <main id="catalogo" class="max-w-7xl mx-auto p-12 py-32">
+        <div class="text-center mb-20">
+            <h2 class="font-industrial text-4xl font-black italic text-white uppercase tracking-tighter">EQUIPAMIENTO <span class="text-[#ff6b00]">PROFESIONAL</span></h2>
+            <div class="h-1 w-24 bg-[#ff6b00] mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            {productos && productos.map((item) => (
+                <div class="card-white p-8 flex flex-col group h-full">
+                    <div class="bg-slate-50 rounded-[2.5rem] h-64 mb-8 flex items-center justify-center border border-slate-100 overflow-hidden relative">
+                        {item.imagen_url ? (
+                            <img src={item.imagen_url} alt={item.nombre} class="w-full h-full object-contain p-8 group-hover:scale-110 transition-transform duration-500" />
+                        ) : (
+                            <span class="text-slate-300 font-black italic text-xs uppercase">Cámara de Seguridad</span>
+                        )}
+                    </div>
+
+                    <div class="px-2 flex flex-col flex-grow">
+                        <span class="text-[#ff6b00] text-[9px] font-black uppercase tracking-[0.2em] mb-3 block">Serie Industrial</span>
+                        <h3 class="text-[#0a1128] font-industrial text-2xl font-black uppercase italic leading-none mb-4">
+                            {item.nombre}
+                        </h3>
+                        <p class="text-slate-500 text-sm font-light leading-snug mb-10">
+                            {item.descripcion}
+                        </p>
+                        
+                        <div class="pt-6 border-t border-slate-100 flex justify-between items-center mt-auto">
+                            <div>
+                                <p class="text-[8px] text-slate-400 uppercase font-black mb-1">Cotización Directa</p>
+                                <span class="text-3xl font-black text-[#0a1128] tracking-tighter">${item.precio}</span>
+                            </div>
+                            <a 
+                                href={`https://wa.me/5214721888045?text=DVC, necesito cotizar este sistema de seguridad: ${item.nombre}`} 
+                                target="_blank"
+                                class="bg-[#0a1128] text-white p-5 rounded-3xl hover:bg-[#ff6b00] transition-all shadow-xl shadow-black/10 hover:scale-110"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+
+        <div class="mt-32 glass-panel rounded-[4rem] p-12 md:p-20 text-center relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-64 h-64 bg-[#ff6b00]/10 blur-[100px] rounded-full"></div>
+    <h2 class="font-industrial text-3xl md:text-5xl font-black italic mb-6">¿NECESITA UN PROYECTO <br/><span class="text-[#ff6b00]">A LA MEDIDA?</span></h2>
+    
+    <p class="text-slate-400 max-w-2xl mx-auto mb-12 text-lg">
+        No todas las naves industriales son iguales. Realizamos visitas técnicas en 
+        <span class="text-[#ff6b00] font-bold italic">Silao, León e Irapuato</span> 
+        para diseñar su sistema ideal.
+    </p>
+
+    <div class="flex flex-col md:flex-row gap-6 justify-center">
+        <a href="https://wa.me/5214721888045?text=DVC,%20me%20gustaría%20agendar%20una%20visita%20técnica%20para%20videovigilancia." 
+           class="bg-white text-[#0a1128] px-10 py-5 rounded-2xl font-black uppercase text-[11px] tracking-widest hover:bg-[#ff6b00] hover:text-white transition-all shadow-2xl">
+            Agendar Visita Técnica
+        </a>
+        <a href="tel:4721888045" 
+           class="border border-white/20 px-10 py-5 rounded-2xl font-black uppercase text-[11px] tracking-widest hover:bg-white/5 transition-all">
+            Llamar ahora
+        </a>
+    </div>
+</div>
+    </main>
+
+    <footer class="py-20 text-center border-t border-white/5 opacity-30">
+        <p class="text-[10px] font-black uppercase tracking-[0.6em]">Distribuidor de Valor Comercial DVC | 2026</p>
+    </footer>
+
+</body>
+</html>

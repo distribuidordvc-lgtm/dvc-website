@@ -1,0 +1,161 @@
+---
+import '../styles/global.css';
+---
+
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>DVC | Centro de Reparación Especializado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        .font-industrial { font-family: 'Orbitron', sans-serif; }
+        body { background-color: #0a1128; }
+        
+        .repair-hero {
+            background: linear-gradient(rgba(10, 17, 40, 0.9), rgba(10, 17, 40, 0.9)), 
+                        url('https://images.unsplash.com/photo-1597740985671-2a8a3b80502e?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .form-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: #ff6b00;
+            background: rgba(255, 255, 255, 0.08);
+            outline: none;
+        }
+    </style>
+</head>
+<body class="text-white font-sans">
+
+    <nav class="p-6 flex justify-between items-center border-b border-white/5">
+        <div class="flex items-center gap-2">
+            <div class="bg-[#ff6b00] p-1 rounded">
+                <span class="text-white font-black italic text-[10px]">DVC</span>
+            </div>
+            <span class="font-industrial text-[11px] font-black tracking-widest">REPARACIÓN <span class="text-[#ff6b00]">TÉCNICA</span></span>
+        </div>
+        <a href="/" class="text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-white transition-colors">← Regresar al Panel</a>
+    </nav>
+
+    <section class="repair-hero py-24 px-8 border-b border-[#ff6b00]/10">
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <span class="bg-[#ff6b00]/20 text-[#ff6b00] px-4 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.3em] mb-6 inline-block">Soporte Técnico Especializado</span>
+                <h1 class="font-industrial text-5xl md:text-6xl font-black italic mb-8 leading-none">
+                    NO LO DESECHE, <br/> <span class="text-[#ff6b00]">RECUPÉRELO.</span>
+                </h1>
+                <p class="text-slate-300 text-lg font-light italic leading-relaxed mb-8">
+                    El tiempo de inactividad es dinero perdido. Diagnosticamos y reparamos smartphones, tablets y laptops de uso rudo con refacciones de grado original.
+                </p>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white/5 p-6 rounded-3xl border border-white/5">
+                        <p class="text-[#ff6b00] font-black text-2xl italic mb-1">24hrs</p>
+                        <p class="text-[9px] uppercase font-bold text-slate-400">Diagnóstico Inicial</p>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-3xl border border-white/5">
+                        <p class="text-[#ff6b00] font-black text-2xl italic mb-1">Garantía</p>
+                        <p class="text-[9px] uppercase font-bold text-slate-400">Por Escrito</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-[3rem] p-10 shadow-2xl relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 text-[#0a1128]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                    </svg>
+                </div>
+                
+                <h3 class="text-[#0a1128] font-industrial text-xl font-black uppercase italic mb-6">Solicitar <span class="text-[#ff6b00]">Reparación</span></h3>
+                
+                <form id="repairForm" class="space-y-4">
+                    <input id="cliente" type="text" placeholder="Nombre o Empresa" class="w-full p-4 rounded-2xl bg-slate-50 border border-slate-100 text-[#0a1128] text-sm focus:border-[#ff6b00] outline-none" required>
+                    <div class="grid grid-cols-2 gap-4">
+                        <select id="tipo" class="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-[#0a1128] text-sm outline-none">
+                            <option>Smartphone</option>
+                            <option>Tablet</option>
+                            <option>Laptop</option>
+                            <option>Otro</option>
+                        </select>
+                        <input id="modelo" type="text" placeholder="Marca/Modelo" class="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-[#0a1128] text-sm outline-none" required>
+                    </div>
+                    <textarea id="falla" placeholder="Describa la falla (ej. pantalla rota, no enciende...)" class="w-full p-4 rounded-2xl bg-slate-50 border border-slate-100 text-[#0a1128] text-sm h-32 outline-none" required></textarea>
+                    
+                    <button type="submit" class="w-full bg-[#0a1128] text-white py-5 rounded-2xl font-black uppercase text-[10px] tracking-[0.2em] hover:bg-[#ff6b00] transition-all shadow-xl">
+                        Enviar a Soporte Técnico
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-8 max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-3 gap-12 text-center">
+            <div class="group">
+                <div class="w-16 h-16 bg-[#ff6b00]/10 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-[#ff6b00] transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#ff6b00] group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                </div>
+                <h4 class="font-industrial text-sm font-black mb-3 italic">SEGURIDAD DE DATOS</h4>
+                <p class="text-slate-400 text-xs font-light px-4">Protocolos estrictos de confidencialidad para la información de su empresa.</p>
+            </div>
+            
+            <div class="group">
+                <div class="w-16 h-16 bg-[#ff6b00]/10 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-[#ff6b00] transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#ff6b00] group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <h4 class="font-industrial text-sm font-black mb-3 italic">REPUESTOS PREMIUM</h4>
+                <p class="text-slate-400 text-xs font-light px-4">Utilizamos componentes de alta calidad para asegurar la vida útil extendida del equipo.</p>
+            </div>
+
+            <div class="group">
+                <div class="w-16 h-16 bg-[#ff6b00]/10 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-[#ff6b00] transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#ff6b00] group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <h4 class="font-industrial text-sm font-black mb-3 italic">SERVICIO EXPRESS</h4>
+                <p class="text-slate-400 text-xs font-light px-4">Prioridad para equipos críticos de operación en planta y ventas.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-white/5 text-center opacity-30">
+        <p class="text-[9px] font-black uppercase tracking-[0.5em]">Laboratorio Técnico DVC | Silao, Gto</p>
+    </footer>
+
+    <script is:inline>
+        document.getElementById('repairForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const cliente = document.getElementById('cliente').value;
+            const tipo = document.getElementById('tipo').value;
+            const modelo = document.getElementById('modelo').value;
+            const falla = document.getElementById('falla').value;
+            const numero = "524721888045"; // Código de país 52 para México
+
+            const mensaje = `*DVC SOPORTE TÉCNICO*\n\n` +
+                          `*Cliente:* ${cliente}\n` +
+                          `*Equipo:* ${tipo}\n` +
+                          `*Marca/Modelo:* ${modelo}\n` +
+                          `*Falla:* ${falla}`;
+
+            const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+            
+            window.open(url, '_blank');
+        });
+    </script>
+
+</body>
+</html>

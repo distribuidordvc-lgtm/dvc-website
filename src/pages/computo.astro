@@ -1,0 +1,331 @@
+---
+import '../styles/global.css';
+import { createClient } from '@supabase/supabase-js';
+
+const supabase = createClient(
+  import.meta.env.PUBLIC_SUPABASE_URL,
+  import.meta.env.PUBLIC_SUPABASE_ANON_KEY
+);
+
+const { data: equipos } = await supabase
+  .from('catalogo')
+  .select('*')
+  .or('tipo.eq.Laptop,tipo.eq.PC');
+
+// PREPARACIÓN DE DATOS MANUALES
+const escaparateEspecial = [
+  { 
+    id: 1, 
+    nombre: "MEMORIA USB", 
+    img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/usbs.jpg",
+    variantes: [
+        { etiqueta: "32 GB", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/usb32gb.png", titulo: "MEMORIA USB 32 GB" },
+        { etiqueta: "64 GB", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/usb64.png", titulo: "MEMORIA USB 64 GB" },
+        { etiqueta: "128 GB", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/usb128.png", titulo: "MEMORIA USB 128 GB" },
+        { etiqueta: "256 GB", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/usb256.png", titulo: "MEMORIA USB 256 GB" }
+    ]
+  },
+  { 
+    id: 2, 
+    nombre: "MEMORIA MICRO SD", 
+    img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/microsds.jpg",
+    variantes: [
+        { etiqueta: "32 GB", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/sd32.png", titulo: "MICRO SD 32 GB" },
+        { etiqueta: "64 GB", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/sd64.png", titulo: "MICRO SD 64 GB" },
+        { etiqueta: "128 GB", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/sd128.png", titulo: "MICRO SD 128 GB" },
+        { etiqueta: "256 GB", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/sd256.png", titulo: "MICRO SD 256 GB" }
+    ]
+  },
+  { 
+    id: 3, 
+    nombre: "DISCO DURO SSD", 
+    img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/ssds.png",
+    variantes: [
+        { etiqueta: "240 GB", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/ssd240.png", titulo: "SSD 240 GB" },
+        { etiqueta: "480 GB", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/ssd480.jpg", titulo: "SSD 480 GB" },
+        { etiqueta: "960 GB", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/ssd960.jpg", titulo: "SSD 960 GB" },
+        { etiqueta: "1 TB", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/ssd1tb.jpg", titulo: "SSD 1 TB" },
+        { etiqueta: "2 TB", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/ssd2tb.jpg", titulo: "SSD 2TB" }
+    ]
+  },
+  { id: 4, nombre: "TECLADO INALAMBRICO", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/tecladoin.jpg", variantes: [] },
+  { id: 5, nombre: "TECLADO ALAMBRICO", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/tecladoala.jpg", variantes: [] },
+  { id: 6, nombre: "ROUTER", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/routers.jpg", variantes: [] },
+  { id: 7, nombre: "REPETIDOR WIFI", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/repetidor.jpg", variantes: [] },
+  { id: 8, nombre: "MOUSE", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/mouses.jpg", variantes: [
+    { etiqueta: "MOUSE", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/mousein.jpg", titulo: "MOUSE" },
+    { etiqueta: "MOUSE ERGONOMICO", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/mousesergo.jpg", titulo: "MOUSE ERGONOMICO" },
+    { etiqueta: "MOUSEPAD", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/mouspad.jpg", titulo: "MOUSEPAD" }
+  ] },
+  { id: 9, nombre: "CAMARA WEB-CAM", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/webcam%20(1).jpg", variantes: [] },
+  { id: 10, nombre: "CABLE  HDMI", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/hdmi.jpg", variantes: [] },
+  { id: 11, nombre: "CABLE VGA", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/vga.jpg", variantes: [] },
+  { id: 12, nombre: "CABLE ETHERNET PATcH CORD", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/ethernet.jpg", variantes: [] },
+  { id: 13, nombre: "USB HUB", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/hub1.jpg", variantes: [] },
+  { id: 14, nombre: "MONITOR", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/monitor.jpg", variantes: [] },
+  { id: 15, nombre: "NO-BREAK", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/nobreak.jpg", variantes: [] },
+  { id: 16, nombre: "SPLITTER HDMI", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/splitter.jpg", variantes: [] },
+  { id: 17, nombre: "SWITCH ETHERNET", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/switchet.jpg", variantes: [] },
+  { id: 18, nombre: "BOCINAS", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/boci.jpg", variantes: [] },
+  { id: 19, nombre: "CARGADORES LAPTOP", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/LAPTOPCAR.jpg", variantes: [] },
+  { id: 20, nombre: "MOCHILA PARA LAPTOP", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/MOCHILA.JPG", variantes: [] },
+  { id: 21, nombre: "CABLE IMPRESORA", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/CABLEIMPRE.jpg", variantes: [] },
+  { id: 22, nombre: "SOPORTE MONITOR", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/SOPORTEMONI.JPG", variantes: [] },
+  { id: 23, nombre: "AUDIFONOS", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/AUDIFONOS.jpg", variantes: [] },
+  { id: 24, nombre: "MAS PRODUCTOS", img: "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/MAS.JPG", variantes: [] },
+];
+---
+
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>DVC | Escaparate de Cómputo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        .font-industrial { font-family: 'Orbitron', sans-serif; }
+        body { background-color: #040813; color: white; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .config-select {
+            background: #0a1128;
+            border: 1px solid rgba(255, 107, 0, 0.2);
+            color: white;
+            padding: 0.75rem;
+            border-radius: 1rem;
+            width: 100%;
+            outline: none;
+            transition: all 0.3s;
+            font-size: 13px;
+        }
+        .config-select:focus {
+            border-color: #ff6b00;
+            box-shadow: 0 0 15px rgba(255, 107, 0, 0.2);
+        }
+        .btn-whatsapp-primary {
+            background: #ff6b00;
+            color: white;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-whatsapp-primary:hover {
+            background: #ff8533;
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(255, 107, 0, 0.4);
+        }
+        .pc-card {
+            background: #ffffff;
+            border-radius: 2.5rem;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .pc-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        .pc-card:hover img {
+            transform: scale(1.15);
+        }
+        img {
+            transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        /* ESTILO PARA BOTONES DE VARIANTE */
+        .variant-btn {
+            background: #f1f5f9;
+            color: #040813;
+            font-size: 9px;
+            font-weight: 900;
+            padding: 5px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+        .variant-btn:hover {
+            background: #ff6b00;
+            color: white;
+        }
+        .variant-btn.active {
+            background: #040813;
+            color: white;
+        }
+    </style>
+</head>
+<body class="font-sans">
+    
+    <nav class="p-6 flex justify-between items-center border-b border-white/5 bg-[#040813]/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="flex items-center gap-2">
+            <div class="bg-[#ff6b00] p-1 rounded">
+                <span class="text-white font-black italic text-[10px]">DVC</span>
+            </div>
+            <span class="font-industrial text-[11px] font-black tracking-widest uppercase">Cómputo Industrial <span class="text-[#ff6b00]">& Corporativo</span></span>
+        </div>
+        <a href="/" class="text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-white transition-all">← Regresar al Panel</a>
+    </nav>
+
+    <header class="py-16 px-8 max-w-7xl mx-auto text-center">
+        <h1 class="font-industrial text-4xl md:text-6xl font-black italic mb-4">EQUIPAMIENTO DE <span class="text-[#ff6b00]">ALTO NIVEL</span></h1>
+        <p class="text-slate-400 max-w-2xl mx-auto text-sm italic">Explore nuestro catálogo o configure su requerimiento especial para cotización inmediata.</p>
+    </header>
+
+    <div class="max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-4 gap-8 p-8 mb-20">
+        
+        <aside class="lg:col-span-1 space-y-6 glass-panel p-8 rounded-[3rem] h-fit sticky top-28">
+            <div class="flex items-center gap-2 mb-6">
+                <div class="w-1 h-4 bg-[#ff6b00]"></div>
+                <h2 class="font-industrial text-[11px] font-black tracking-widest">CONFIGURADOR PERSONALIZADO</h2>
+            </div>
+            
+            <div class="space-y-5">
+                <div>
+                    <label class="text-[9px] font-black text-[#ff6b00] uppercase tracking-widest mb-2 block">Tipo de Equipo</label>
+                    <select id="filter-tipo" class="config-select">
+                        <option value="Laptop">Laptop</option>
+                        <option value="PC">PC / Torre</option>
+                        <option value="IMAC">IMAC / All-in-One</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="text-[9px] font-black text-[#ff6b00] uppercase tracking-widest mb-2 block">Capacidad RAM</label>
+                    <select id="filter-ram" class="config-select">
+                        <option value="8GB">8GB RAM</option>
+                        <option value="16GB">16GB RAM</option>
+                        <option value="32GB">32GB RAM</option>
+                        <option value="64GB">64GB RAM</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="text-[9px] font-black text-[#ff6b00] uppercase tracking-widest mb-2 block">Almacenamiento (SSD)</label>
+                    <select id="filter-ssd" class="config-select">
+                        <option value="240GB">240GB SSD</option>
+                        <option value="480GB">480GB SSD</option>
+                        <option value="1TB">1TB SSD</option>
+                        <option value="2TB">2TB SSD</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="text-[9px] font-black text-[#ff6b00] uppercase tracking-widest mb-2 block">Procesador</label>
+                    <select id="filter-cpu" class="config-select">
+                        <option value="Core i3">Intel Core i3</option>
+                        <option value="Core i5">Intel Core i5</option>
+                        <option value="Core i7">Intel Core i7</option>
+                        <option value="Ryzen 5">AMD Ryzen 5</option>
+                        <option value="Ryzen 7">AMD Ryzen 7</option>
+                    </select>
+                </div>
+
+                <div class="pt-4 space-y-3">
+                    <button id="btn-whatsapp-config" class="btn-whatsapp-primary w-full py-5 rounded-2xl flex items-center justify-center gap-2 text-[10px]">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                        Cotizar Configuración
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="lg:col-span-3">
+            <div id="grid-equipos" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+                
+                {escaparateEspecial.map((item) => (
+                    <div class="pc-card p-6 group" id={`card-${item.id}`}>
+                        <div class="bg-[#f8f9fa] rounded-[2rem] h-56 mb-6 flex items-center justify-center relative overflow-hidden p-6 border border-slate-100">
+                            <img 
+                                src={item.img} 
+                                alt={item.nombre} 
+                                class="w-full h-full object-contain product-img" 
+                            />
+                            <div class="absolute top-4 right-4">
+                                <span class="bg-[#040813] text-white text-[8px] px-3 py-1 rounded-full font-black uppercase shadow-lg">DISPONIBLE</span>
+                            </div>
+                        </div>
+
+                        <div class="px-2 flex flex-col flex-grow">
+                            <h3 class="text-[#040813] font-industrial text-lg font-black uppercase italic leading-tight mb-2 group-hover:text-[#ff6b00] transition-colors product-title">
+                                {item.nombre}
+                            </h3>
+                            
+                            {item.variantes.length > 0 && (
+                                <div class="flex gap-2 mb-4 flex-wrap">
+                                    {item.variantes.map((v, index) => (
+                                        <button 
+                                            class={`variant-btn ${index === 0 ? 'active' : ''}`}
+                                            data-img={v.img}
+                                            data-title={v.titulo}
+                                            onclick={`
+                                                const card = document.getElementById('card-${item.id}');
+                                                card.querySelector('.product-img').src = '${v.img}';
+                                                card.querySelector('.product-title').innerText = '${v.titulo}';
+                                                card.querySelectorAll('.variant-btn').forEach(b => b.classList.remove('active'));
+                                                this.classList.add('active');
+                                            `}
+                                        >
+                                            {v.etiqueta}
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
+
+                            <p class="text-slate-500 text-[11px] mb-6 line-clamp-2">
+                                Descripción técnica breve del equipo para uso corporativo o industrial.
+                            </p>
+
+                            <div class="pt-6 border-t border-slate-100 flex justify-between items-center mt-auto">
+                                <span class="text-[9px] font-black text-[#ff6b00] uppercase tracking-widest">Solicitar Precio</span>
+                                <a 
+                                    href={`https://wa.me/5214721888045?text=Hola DVC, me interesa cotizar: ${item.nombre}`} 
+                                    target="_blank" 
+                                    class="bg-[#040813] text-white p-5 rounded-2xl hover:bg-[#ff6b00] transition-all shadow-xl active:scale-90 whatsapp-link"
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                ))}
+                </div>
+        </main>
+    </div>
+
+    <footer class="py-12 border-t border-white/5 text-center">
+        <p class="text-[9px] font-black uppercase tracking-[0.5em] opacity-20">Distribuidor de Valor Comercial DVC | 2026</p>
+    </footer>
+
+    <script is:inline>
+        const btnWhatsapp = document.getElementById('btn-whatsapp-config');
+        const tipoFilter = document.getElementById('filter-tipo');
+        const ramFilter = document.getElementById('filter-ram');
+        const ssdFilter = document.getElementById('filter-ssd');
+        const cpuFilter = document.getElementById('filter-cpu');
+
+        btnWhatsapp.addEventListener('click', () => {
+            const t = tipoFilter.options[tipoFilter.selectedIndex].text;
+            const r = ramFilter.value;
+            const s = ssdFilter.options[ssdFilter.selectedIndex].text;
+            const c = cpuFilter.options[cpuFilter.selectedIndex].text;
+
+            const mensaje = `*SOLICITUD DE CONFIGURACIÓN ESPECIAL DVC*\n\n` +
+                            `• *Equipo:* ${t}\n` +
+                            `• *RAM:* ${r}\n` +
+                            `• *SSD:* ${s}\n` +
+                            `• *CPU:* ${c}\n\n` +
+                            `_Favor de enviar cotización formal._`;
+
+            window.open(`https://wa.me/5214721888045?text=${encodeURIComponent(mensaje)}`, '_blank');
+        });
+    </script>
+</body>
+</html>

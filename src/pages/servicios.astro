@@ -1,0 +1,247 @@
+---
+// src/pages/servicios.astro
+const unidadesNegocio = [
+  {
+    titulo: "ELECTRICIDAD E ILUMINACIÓN",
+    sub: "Eficiencia y Ahorro Energético",
+    icono: "⚡",
+    servicios: [
+      "Cambio a iluminación LED (Ahorro energético)",
+      "Instalación de reflectores industriales",
+      "Auditoría de iluminación",
+      "Sensores de movimiento y Fotoceldas",
+      "Cambio de contactos, apagadores y breakers",
+      "Servicio urgente 24/7"
+    ],
+    color: "border-[#ff6b00]/30",
+    bgIcono: "bg-[#ff6b00]/10"
+  },
+  {
+    titulo: "SEGURIDAD INDUSTRIAL",
+    sub: "Normatividad NOM y Protección",
+    icono: "🛡️",
+    servicios: [
+      "Pintura de líneas de seguridad y delimitación",
+      "Señalización NOM y Rutas de evacuación",
+      "Instalación de extintores y puntos de reunión",
+      "Topes industriales y barandales",
+      "Protección de columnas (esquineros)",
+      "Instalación de cámaras CCTV y Control de acceso"
+    ],
+    color: "border-blue-500/30",
+    bgIcono: "bg-blue-500/10"
+  },
+  {
+    titulo: "MANTENIMIENTO Y OBRA",
+    sub: "Infraestructura y Limpieza",
+    icono: "🏗️",
+    servicios: [
+      "Impermeabilización y Resanes de muros",
+      "División con tablaroca y oficinas internas",
+      "Mantenimiento preventivo y correctivo",
+      "Limpieza profunda post obra y naves",
+      "Mantenimiento de áreas verdes",
+      "Contratos mensuales y anuales"
+    ],
+    color: "border-green-500/30",
+    bgIcono: "bg-green-500/10"
+  }
+];
+
+const imagenesCarrusel = [
+  "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/servicio.jpg",
+  "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/servicio1.jpg",
+  "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/servicio2.jpg",
+  "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/servicio4.jpg",
+  "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/servicio5.jpg",
+  "https://yakblsbnifjnbfhsmepg.supabase.co/storage/v1/object/public/catalogo/servicio3.jpg"
+];
+---
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DVC | Servicios Industriales Integrales</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      html { scroll-behavior: smooth; }
+      .font-industrial { font-family: 'Orbitron', sans-serif; }
+      #modal-levantamiento {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: rgba(10, 17, 40, 0.95);
+        backdrop-filter: blur(10px);
+        align-items: center;
+        justify-content: center;
+      }
+      .carrusel-item {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+        background-size: cover;
+        background-position: center;
+      }
+      .carrusel-item.active {
+        opacity: 0.15;
+      }
+      @keyframes focus-glow {
+        0% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0); }
+        50% { box-shadow: 0 0 30px 5px rgba(255, 107, 0, 0.3); border-color: #ff6b00; }
+        100% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0); }
+      }
+      .service-focus {
+        animation: focus-glow 1.5s ease-in-out;
+      }
+    </style>
+  </head>
+  <body class="bg-[#0a1128] text-white font-sans selection:bg-[#ff6b00] selection:text-white">
+
+    <nav class="fixed top-0 w-full z-50 bg-[#0a1128]/95 backdrop-blur-xl border-b border-white/5 p-6 flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <div class="bg-[#ff6b00] p-1 rounded">
+          <span class="text-white font-black italic text-[10px]">DVC</span>
+        </div>
+        <span class="font-industrial text-[11px] font-black tracking-widest uppercase">
+          SERVICIOS <span class="text-[#ff6b00]">INDUSTRIALES</span>
+        </span>
+      </div>
+      <a href="/" class="text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-white transition-colors">
+        ← Regresar al Panel
+      </a>
+    </nav>
+
+    <section class="relative min-h-[95vh] flex items-start justify-center overflow-hidden pt-40 md:pt-48">
+      <div id="carrusel-bg" class="absolute inset-0">
+        {imagenesCarrusel.map((url, index) => (
+          <div 
+            class={`carrusel-item ${index === 0 ? 'active' : ''}`} 
+            style={`background-image: url('${url}')`}
+          ></div>
+        ))}
+      </div>
+
+      <div class="relative z-10 text-center px-6 max-w-5xl">
+        <span class="inline-block bg-[#ff6b00]/10 border border-[#ff6b00]/20 text-[#ff6b00] text-[10px] font-black uppercase tracking-[0.4em] px-4 py-2 rounded-full mb-6">
+          Distribuidor de Valor Comercial DVC | Líder en el Bajío
+        </span>
+
+        <h1 class="font-industrial text-5xl md:text-8xl font-black italic tracking-tighter leading-none mb-10 uppercase">
+          CERO PAROS,<br /><span class="text-[#ff6b00]">MÁXIMO VALOR.</span>
+        </h1>
+
+        <p class="text-slate-400 text-sm md:text-base max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+          Garantizamos la <strong class="text-white">continuidad de su operación</strong> con ingeniería de precisión y respuesta inmediata. 
+          Soluciones técnicas diseñadas para <span class="text-[#ff6b00] font-bold">maximizar la eficiencia</span> de su infraestructura industrial.
+        </p>
+        
+        <div class="flex flex-wrap justify-center gap-6">
+          <button id="open-modal" class="bg-[#ff6b00] hover:bg-white hover:text-[#0a1128] text-white px-10 py-5 rounded-2xl font-black text-[10px] tracking-widest uppercase transition-all shadow-2xl shadow-[#ff6b00]/20">
+            Levantamiento sin costo
+          </button>
+          <a href="#nuestros-servicios" id="btn-catalogo" class="bg-white/5 hover:bg-white/10 border border-white/10 text-white px-10 py-5 rounded-2xl font-black text-[10px] tracking-widest uppercase transition-all">
+            Ver Catálogo
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="nuestros-servicios" class="py-24 px-6 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+        {unidadesNegocio.map((u) => (
+          <div class="service-card group bg-white/5 border border-white/5 p-10 rounded-[2.5rem] hover:border-[#ff6b00]/50 transition-all">
+            <div class={`${u.bgIcono} w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-8`}>{u.icono}</div>
+            <h2 class="font-industrial text-lg font-black italic mb-2 uppercase leading-tight">{u.titulo}</h2>
+            <p class="text-[#ff6b00] text-[9px] font-black uppercase tracking-[0.2em] mb-8">{u.sub}</p>
+            <ul class="space-y-4">
+              {u.servicios.map((s) => (
+                <li class="flex items-start gap-3 text-sm text-slate-400 font-light">
+                  <span class="text-[#ff6b00] font-bold">/</span> {s}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <div id="modal-levantamiento">
+      <div class="bg-[#0a1128] border border-[#ff6b00]/30 p-12 rounded-[3rem] max-w-lg w-full mx-4 relative">
+        <h3 class="font-industrial text-xl font-black italic mb-6 uppercase text-[#ff6b00]">Agendar Visita</h3>
+        <form id="form-lead" class="space-y-4">
+          <input id="form-nombre" type="text" placeholder="Nombre o Empresa" required class="w-full p-4 rounded-2xl bg-white/5 border border-white/10 text-white text-sm focus:border-[#ff6b00] outline-none" />
+          <input id="form-tel" type="tel" placeholder="WhatsApp de contacto" required class="w-full p-4 rounded-2xl bg-white/5 border border-white/10 text-white text-sm focus:border-[#ff6b00] outline-none" />
+          <textarea id="form-mensaje" placeholder="¿En qué podemos ayudarle?" class="w-full p-4 rounded-2xl bg-white/5 border border-white/10 text-white text-sm h-32 focus:border-[#ff6b00] outline-none"></textarea>
+          <button type="submit" class="w-full bg-[#ff6b00] py-5 rounded-2xl font-black uppercase text-[10px] tracking-widest hover:bg-white hover:text-[#0a1128] transition-all shadow-xl">
+            Enviar Solicitud
+          </button>
+        </form>
+        <button id="close-modal" class="mt-8 w-full text-slate-500 text-[9px] uppercase font-black tracking-widest hover:text-white transition-colors text-center">Cancelar</button>
+      </div>
+    </div>
+
+    <footer class="py-12 border-t border-white/5 text-center opacity-30">
+      <p class="font-industrial text-[9px] font-black uppercase tracking-[0.5em]">DVC Servicios Industriales | Silao, Gto</p>
+    </footer>
+
+    <script is:inline>
+      const items = document.querySelectorAll('.carrusel-item');
+      let currentItem = 0;
+      function nextImage() {
+        items[currentItem].classList.remove('active');
+        currentItem = (currentItem + 1) % items.length;
+        items[currentItem].classList.add('active');
+      }
+      setInterval(nextImage, 5000);
+
+      const btnCatalogo = document.getElementById('btn-catalogo');
+      const cards = document.querySelectorAll('.service-card');
+      if (btnCatalogo) {
+        btnCatalogo.addEventListener('click', () => {
+          cards.forEach(card => {
+            card.classList.remove('service-focus');
+            void card.offsetWidth; 
+            card.classList.add('service-focus');
+          });
+        });
+      }
+
+      const modal = document.getElementById('modal-levantamiento');
+      const openBtn = document.getElementById('open-modal');
+      const closeBtn = document.getElementById('close-modal');
+      const form = document.getElementById('form-lead');
+
+      if (openBtn && modal && closeBtn) {
+        openBtn.onclick = () => { modal.style.display = 'flex'; };
+        closeBtn.onclick = () => { modal.style.display = 'none'; };
+        window.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
+      }
+
+      if (form) {
+        form.onsubmit = (e) => {
+          e.preventDefault();
+          
+          // Captura de datos para WhatsApp
+          const nombre = document.getElementById('form-nombre').value;
+          const tel = document.getElementById('form-tel').value;
+          const consulta = document.getElementById('form-mensaje').value;
+          const numeroWha = "524721888045"; // Tu número con código de país
+
+          // Estructura del mensaje profesional
+          const mensajeText = `Hola DVC, mi nombre es *${nombre}*.\n\nSolicito un *Levantamiento sin Costo* para mi empresa.\n\n*Detalles:* ${consulta}\n*WhatsApp de contacto:* ${tel}\n\nQuedo a la espera de su respuesta.`;
+          
+          const whaLink = `https://wa.me/${numeroWha}?text=${encodeURIComponent(mensajeText)}`;
+          
+          // Abrir WhatsApp y cerrar modal
+          window.open(whaLink, '_blank');
+          modal.style.display = 'none';
+          form.reset();
+        };
+      }
+    </script>
+  </body>
+</html>
